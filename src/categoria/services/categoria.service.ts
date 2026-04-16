@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from "@nestjs/common";
+import { HttpException, HttpStatus, Injectable, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Categoria } from "../entities/categoria.entity";
 import { ILike, Repository } from "typeorm";
@@ -47,7 +47,18 @@ import { ILike, Repository } from "typeorm";
 
             return {message: `O Id:${id} e do ${categoria.nome} foi deletado`}
         }
+
+        //=================================Novas funcoes====================================
+
+        async findByFab(fabricante:string): Promise<Categoria[]>{
+            if(!fabricante){
+                throw new HttpException("Fabricante nao cadastrado", HttpStatus.BAD_REQUEST)
+            }
+
+            return await this.categoriaRepository.find({ where:{fabricante: ILike(`%${fabricante}%`) } });
+        }
     
+
     }
 
 

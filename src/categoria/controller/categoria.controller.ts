@@ -43,4 +43,10 @@ export class CategoriaController{
        return this.categoriaService.delete(id)
     }
 
+    @Get('/fabricante/:fabricante')
+    @HttpCode(HttpStatus.OK)
+    findByFab(@Param('fabricante') fabricante: string){
+        return this.categoriaService.findByFab(fabricante)
+    }
+
 }
